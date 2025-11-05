@@ -17,6 +17,7 @@ body{
   align-items: center;
   padding: 8px 20px;
     box-sizing: border-box;
+    gap: 20px;
 }
 
 /* Logo */
@@ -39,6 +40,8 @@ body{
   padding: 3px 10px;
   width: 40%;
   box-sizing: border-box;
+  margin: auto;
+
 }
 
 .search-box input {
@@ -63,6 +66,43 @@ body{
 
 .search-box button:hover {
   background: #dca300;
+}
+
+
+/* LOGIN BUTTON STYLE */
+/* LOGIN STYLE */
+.login {
+    margin-left: auto; 
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+
+.login a {
+  text-decoration: none;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.3s;
+  
+}
+
+.login i {
+  font-size: 20px;
+  color: #222;
+}
+
+.login a span b {
+  font-weight: 600;
+  color: #007bff;
+}
+
+.login a:hover {
+  color: #007bff;
 }
 
 /* Cart section */
@@ -210,14 +250,18 @@ body{
   border-left: 4px solid #007bff;
   padding-left: 10px;
 }
-.bsection-title {
-  width: 100%;
-  text-align: left;
-  font-size: 22px;
-  margin-bottom: 15px;
-  color: #444;
-  border-left: 4px solid #007bff;
-  padding-left: 10px;
+.box1 > .bsection-title,
+.box2 > .bsection-title,
+.box3 > .bsection-title,
+.box4 > .bsection-title,
+.box5 > .bsection-title,
+.box6 > .bsection-title{
+  grid-column: 1 / -1;    /* span full width of the grid */
+  margin: 0 0 8px 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f62fe;
+  justify-self: start;    /* left-align inside the grid cell */
 }
 
 /* product*/
@@ -239,7 +283,7 @@ body{
 }
 
 /* Each main box (box1, box2, etc.) */
-.div1, .div2, .div3, .div4 {
+.div1, .div2, .div3, .div4 , .div5, .div6{
   display: flex;
   justify-content: space-around;
   flex-wrap: wrap;
@@ -270,8 +314,9 @@ body{
 
 .product img {
   width: 100%;
-  height: 180px;
-  object-fit: cover;
+  height: auto;        /* ✅ আসল সাইজ ম্যান্টেইন */
+  max-height: 200px;
+  object-fit: contain;
   border-radius: 8px 8px 0 0;
 }
 
@@ -426,4 +471,233 @@ body{
   padding-top: 15px;
   font-size: 13px;
   color: #888;
+}
+
+/*cart page.html*/ 
+/* ===================== CART PAGE STYLING ===================== */
+.cart-page {
+  background-color: #f2f5fa;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 60px;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+.cart-container {
+  background-color: #fff;
+  width: 90%;
+  max-width: 700px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  text-align: center;
+}
+
+.cart-container h1 {
+  color: #007bff;
+  margin-bottom: 25px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+#cartList {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+#cartList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 10px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+#cartList li:last-child {
+  border-bottom: none;
+}
+
+#cartList li span {
+  font-size: 1rem;
+  color: #333;
+}
+
+.remove-btn {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.remove-btn:hover {
+  background-color: #e60000;
+}
+
+.cart-summary {
+  margin-top: 25px;
+}
+
+#totalPrice {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 15px;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+button {
+  font-size: 1rem;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#confirmBtn {
+  background-color: #28a745;
+  color: #fff;
+}
+
+#confirmBtn:hover {
+  background-color: #218838;
+}
+
+#backBtn {
+  background-color: #6c757d;
+  color: white;
+}
+
+#backBtn:hover {
+  background-color: #343a40;
+}
+
+/* ===================== MOBILE RESPONSIVE ===================== */
+@media (max-width: 768px) {
+
+  /* First nav: logo, search box, login/cart */
+  .first_nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .logo {
+    margin: 0 auto;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .login {
+    justify-content: center;
+    margin-left: 0;
+    gap: 15px;
+  }
+
+  /* Second nav links */
+  .second_nav {
+    flex-direction: column;
+    padding: 8px 0;
+    gap: 10px;
+  }
+
+  .second_nav a {
+    margin: 5px 0;
+  }
+
+  /* Home page boxes */
+  .home > div,
+  .div1, .div2, .div3, .div4, .div5, .div6 {
+    width: 100%;  /* full width for each main box */
+    padding: 15px;
+  }
+
+  .box1, .box2, .box3, .box4, .box5, .box6 {
+    grid-template-columns: 1fr; /* stack product boxes */
+    gap: 15px;
+  }
+
+  .pbox, .product {
+    width: 100%; /* full width for product cards */
+  }
+
+  .product img, .pbox img {
+    height: auto;
+    max-height: 180px;
+  }
+
+  /* Product section titles */
+  .section-title, 
+  .bsection-title {
+    font-size: 1.5rem;
+  }
+
+  /* Service section */
+  .service-boxes {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .service-box {
+    padding: 25px 15px;
+  }
+
+  /* Footer */
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-social a {
+    margin: 0 8px;
+  }
+
+  /* Cart page */
+  .cart-container {
+    width: 95%;
+    padding: 20px;
+  }
+
+  #cartList li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .btn-container {
+    flex-direction: column;
+  }
+
+  .btn-container button {
+    width: 100%;
+  }
+
+  .search-box {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .search-box button {
+    width: 100%;
+    margin-left: 0;
+  }
+
 }
