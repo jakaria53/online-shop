@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (confirmBtn) {
     confirmBtn.addEventListener("click", () => {
       if (confirm("Are you sure you want to confirm this order?")) {
-        alert("✅ Order confirmed!");
+        alert(" Order confirmed!");
         sessionStorage.removeItem("cart");
         location.reload();
       }
